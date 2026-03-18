@@ -19,22 +19,24 @@ class _LoginScreenState extends State<LoginScreen> {
   void dispose() {
     // bug 1
     email.dispose();
+    pass.dispose(); //to delete password from memory
     super.dispose();
   }
 
   void _login() {
 
     // BUG 2 – 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
-
+    
     if (_formkey.currentState!.validate()) {
 
       //  BUG 3 
-      Navigator.push(
+      Navigator.pushReplacement( // to not go back to login screen
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
+      ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Logged in (demo)'))); // to show message after login
+
     }
   }
 
@@ -67,6 +69,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     if (value == null || value.isEmpty) {
                       return 'invalid email';
                     }
+                    else if(!value.contains("@gmail.com")){
+                      return 'must contain @gmail.com';
+                    }// to be real email
                     return null;
                   },
                   decoration: const InputDecoration(
@@ -86,6 +91,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     if (value == null || value.isEmpty) {
                       return 'invalid email';
                     }
+                    else if(value.length < 6){
+                      return 'must contain 6 charcters';
+                    }// to make password strong
                     return null;
                   },
                   decoration: InputDecoration(
