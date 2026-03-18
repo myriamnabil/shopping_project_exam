@@ -98,7 +98,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     return "Password is required";
                   } else if (value.length < 6) {
                     return 'must contain 6 charackters';
-                  }
+                  } // to make password strong
                   return null;
                 },
               ),
